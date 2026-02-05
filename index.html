@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scan me - QR Code Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+
+ 
+  <script src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+ 
+  <script src="https://unpkg.com/html5-qrcode@2.3.10/html5-qrcode.min.js"></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-container">
+        <img src="logo.png" alt="Scan me Logo" class="app-logo" />
+      </div>
+      <div>
+        <h1 id="mainTitle">Scan me</h1>
+        <p class="subtitle" id="mainSubtitle">Generate • Customize • Download • Scan • Save history</p>
+      </div>
+    </div>
+
+   <div class="top-actions">
+  <button id="toggleLangBtn" class="ghost-btn" type="button" aria-label="Toggle language">
+    🌐 EN
+  </button>
+  <button id="toggleThemeBtn" class="ghost-btn" type="button" aria-label="Toggle theme">
+    🌙 Theme
+  </button>
+</div> 
+  </header>
+
+  <main class="layout">
+
+    <section class="panel">
+      <nav class="tabs" aria-label="QR Types">
+        <button class="tab active" data-tab="url" id="tab-url-btn">URL</button>
+        <button class="tab" data-tab="text" id="tab-text-btn">Text</button>
+        <button class="tab" data-tab="wifi" id="tab-wifi-btn">WiFi</button>
+        <button class="tab" data-tab="contact" id="tab-contact-btn">Contact</button>
+        <button class="tab" data-tab="location" id="tab-location-btn">Location</button>
+        <button class="tab" data-tab="batch" id="tab-batch-btn">Batch</button>
+        <button class="tab" data-tab="scanner" id="tab-scanner-btn">Scanner</button>
+      </nav>
+
+      <div class="tab-content">
+
+      
+        <section class="tab-pane show" id="tab-url">
+          <h2 id="urlTitle">URL QR</h2>
+          <label class="field">
+            <span id="urlLabel">Website URL</span>
+            <input id="urlInput" type="url" placeholder="https://example.com" autocomplete="off" />
+          </label>
+          <p class="hint" id="urlHint">Tip: It works even if you paste a long link.</p>
+        </section>
+
+       
+        <section class="tab-pane" id="tab-text">
+          <h2 id="textTitle">Text QR</h2>
+          <label class="field">
+            <span id="textLabel">Text</span>
+            <textarea id="textInput" rows="4" placeholder="Write any text..." ></textarea>
+          </label>
+        </section>
+
+      
+        <section class="tab-pane" id="tab-wifi">
+          <h2 id="wifiTitle">WiFi QR</h2>
+
+          <div class="grid-2">
+            <label class="field">
+              <span id="wifiSsidLabel">SSID (WiFi Name)</span>
+              <input id="wifiSsid" type="text" placeholder="MyWiFi" autocomplete="off"/>
+            </label>
+
+            <label class="field">
+              <span id="wifiSecurityLabel">Security</span>
+              <select id="wifiSecurity">
+                <option value="WPA">WPA/WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass" id="wifiNoPassOption">No Password</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span id="wifiPassLabel">Password</span>
+              <input id="wifiPass" type="password" placeholder="••••••••" autocomplete="off"/>
+            </label>
+
+            <div style="display: flex; align-items: flex-end; padding-bottom: 12px;">
+              <label class="check">
+                <input id="wifiHidden" type="checkbox" />
+                <span id="wifiHiddenLabel">Hidden network</span>
+              </label>
+            </div>
+          </div>
+
+          <p class="hint" id="wifiHint">Your phone can join WiFi automatically after scanning.</p>
+        </section>
+
+        <!-- Contact -->
+        <section class="tab-pane" id="tab-contact">
+          <h2 id="contactTitle">Contact (vCard)</h2>
+
+          <div class="grid-2">
+            <label class="field">
+              <span id="contactFirstLabel">First Name</span>
+              <input id="cFirst" type="text" placeholder="Ahmed" />
+            </label>
+            <label class="field">
+              <span id="contactLastLabel">Last Name</span>
+              <input id="cLast" type="text" placeholder="Hamed" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span id="contactPhoneLabel">Phone</span>
+              <input id="cPhone" type="tel" placeholder="+20..." />
+            </label>
+            <label class="field">
+              <span id="contactEmailLabel">Email</span>
+              <input id="cEmail" type="email" placeholder="name@email.com" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span id="contactOrgLabel">Company</span>
+            <input id="cOrg" type="text" placeholder="Company name" />
+          </label>
+
+          <label class="field">
+            <span id="contactWebLabel">Website</span>
+            <input id="cWeb" type="url" placeholder="https://..." />
+          </label>
+
+          <p class="hint" id="contactHint">This creates a vCard that saves directly to contacts on many phones.</p>
+        </section>
+
+        <!-- Location -->
+        <section class="tab-pane" id="tab-location">
+          <h2 id="locationTitle">Location (Geo)</h2>
+
+          <div class="grid-2">
+            <label class="field">
+              <span id="locLatLabel">Latitude</span>
+              <input id="locLat" type="number" step="any" placeholder="30.587..." />
+            </label>
+            <label class="field">
+              <span id="locLngLabel">Longitude</span>
+              <input id="locLng" type="number" step="any" placeholder="31.502..." />
+            </label>
+          </div>
+
+          <label class="field">
+            <span id="locLabelLabel">Label (optional)</span>
+            <input id="locLabel" type="text" placeholder="My place" />
+          </label>
+
+          <button id="useMyLocationBtn" class="primary-btn" type="button">
+            📍 <span id="useMyLocationBtnText">Use my current location</span>
+          </button>
+
+          <p class="hint" id="locationHint">Opens map apps on scan. Needs GPS permission for “Use my location”.</p>
+        </section>
+
+        <!-- Batch -->
+        <section class="tab-pane" id="tab-batch">
+          <h2 id="batchTitle">Batch Generation</h2>
+          <label class="field">
+            <span id="batchLabel">One item per line</span>
+            <textarea id="batchInput" rows="6" placeholder="https://site.com&#10;Hello world&#10;WIFI:T:WPA;S:MyWifi;P:12345678;;"></textarea>
+          </label>
+
+          <div class="batch-actions">
+            <button id="batchGenerateBtn" class="primary-btn" type="button">⚡ <span id="batchGenerateBtnText">Generate Batch</span></button>
+            <button id="batchZipBtn" class="ghost-btn" type="button">⬇️ <span id="batchZipBtnText">Download All (ZIP)</span></button>
+          </div>
+
+          <div class="batch-grid" id="batchGrid"></div>
+        </section>
+
+        <!-- Scanner -->
+        <section class="tab-pane" id="tab-scanner">
+          <h2 id="scannerTitle">QR Scanner</h2>
+          <div class="scanner-box">
+            <div id="reader"></div>
+          </div>
+
+          <div class="scan-result">
+            <div class="scan-title" id="scanResultTitle">Last scan</div>
+            <textarea id="scanOutput" rows="3" placeholder="Scanned content appears here..." readonly></textarea>
+            <button id="saveScanBtn" class="primary-btn" type="button">💾 <span id="saveScanBtnText">Save scan to history</span></button>
+          </div>
+
+          <p class="hint" id="scannerHint">Works best on HTTPS or localhost (browser camera rules).</p>
+        </section>
+
+      </div>
+
+      <section class="customize">
+        <h3 id="customizeTitle">Customize</h3>
+
+        <div class="grid-2">
+          <label class="field">
+            <span id="fgColorLabel">Foreground</span>
+            <input id="fgColor" type="color" value="#111827" />
+          </label>
+
+          <label class="field">
+            <span id="bgColorLabel">Background</span>
+            <input id="bgColor" type="color" value="#ffffff" />
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span id="qrSizeLabel">Size</span>
+            <input id="qrSize" type="range" min="160" max="520" value="280" />
+          </label>
+
+          <label class="field">
+            <span id="eccLevelLabel">Error Correction</span>
+            <select id="eccLevel">
+              <option value="L">L (7%)</option>
+              <option value="M" selected>M (15%)</option>
+              <option value="Q">Q (25%)</option>
+              <option value="H">H (30%)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="downloads">
+          <button id="downloadPngBtn" class="primary-btn" type="button">Download PNG</button>
+          <button id="downloadJpgBtn" class="ghost-btn" type="button">Download JPG</button>
+          <button id="downloadSvgBtn" class="ghost-btn" type="button">Download SVG</button>
+        </div>
+
+        <div class="saveRow">
+          <button id="saveToHistoryBtn" class="ghost-btn" type="button">🕘 <span id="saveToHistoryBtnText">Save to History</span></button>
+          <button id="clearInputsBtn" class="ghost-btn" type="button">🧹 <span id="clearInputsBtnText">Clear Inputs</span></button>
+        </div>
+      </section>
+    </section>
+
+  
+    <section class="preview">
+      <div class="preview-card">
+        <div class="preview-head">
+          <h2 id="previewTitle">Preview</h2>
+          <span class="badge" id="statusBadge">Ready</span>
+        </div>
+
+        <div class="qr-stage" id="qrStage" aria-label="QR Preview"></div>
+        <p class="small" id="payloadHint">Start typing to generate your QR code.</p>
+      </div>
+
+      <div class="history-card">
+        <div class="history-head">
+          <h2 id="historyTitle">History</h2>
+          <div class="history-actions">
+            <button id="exportHistoryBtn" class="ghost-btn" type="button">Export</button>
+            <label class="ghost-btn file-btn">
+              <span id="importLabel">Import</span> <input id="importHistoryInput" type="file" accept="application/json" hidden />
+            </label>
+            <button id="clearHistoryBtn" class="danger-btn" type="button" id="clearHistoryBtnText">Clear</button>
+          </div>
+        </div>
+
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span id="footerText">Built by Ahmed Sameh</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
